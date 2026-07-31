@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>321 wiejska — głosowania bez tajemnic</title>
+  <meta name="description" content="Aktualne głosowania, ustawy i głosy posłów w Sejmie RP.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/sejm.css">
+  <link rel="stylesheet" href="css/law-modal.css">
+  <link rel="stylesheet" href="css/explainer.css">
+  <link rel="stylesheet" href="css/agenda.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#start" aria-label="321 wiejska — strona główna"><span class="brand-mark">321 wiejska</span></a>
+      <button class="nav-toggle" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Główna nawigacja">
+        <a class="active" href="#glosowania">Głosowania</a>
+        <a href="#ustawy">Ustawy</a>
+        <a href="poslowie.html">Posłowie</a>
+        <a href="kluby.html">Kluby i koła</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="start">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> Sejm RP · dane aktualizowane</p>
+          <h1>Wiesz, jak głosują<br><em>Twoi</em> posłowie?</h1>
+          <p class="hero-copy">Przejrzysty zapis ustaw, głosowań i decyzji podejmowanych przy Wiejskiej. Bez skrótów i bez politycznego żargonu.</p>
+          <form class="search-box" id="search-form">
+            <label class="sr-only" for="site-search">Szukaj ustawy, posła lub tematu</label>
+            <span aria-hidden="true">⌕</span><input id="site-search" type="search" placeholder="Szukaj ustawy, posła lub tematu…"><button type="submit">Szukaj</button>
+          </form>
+        </div>
+        <aside class="session-card" aria-label="Informacja o posiedzeniu">
+          <p class="card-label" id="session-label">BIEŻĄCE POSIEDZENIE</p>
+          <div class="session-date"><strong id="session-day">29</strong><span id="session-month">lip<br>środa</span></div>
+          <h2 id="session-title">63. posiedzenie Sejmu</h2>
+          <p id="session-dates">29–31 lipca 2026 · Sala Posiedzeń</p>
+          <button class="agenda-open" type="button">Zobacz porządek obrad <span>→</span></button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="stats-bar" aria-label="Statystyki Sejmu">
+      <div class="container stats-grid">
+        <div><strong id="stat-mps">—</strong><span>posłów</span></div><div><strong id="stat-clubs">—</strong><span>klubów i kół</span></div><div title="Wszystkie głosowania przeprowadzone w Sejmie podczas obecnej kadencji: nad ustawami, poprawkami, uchwałami i wnioskami formalnymi."><strong id="stat-votes">—</strong><span>głosowań w kadencji</span></div><div title="Wszystkie zarejestrowane druki sejmowe w obecnej kadencji, m.in. projekty ustaw, uchwał, sprawozdania i poprawki. Nie każdy druk staje się ustawą."><strong id="stat-prints">—</strong><span>druków w kadencji</span></div>
+      </div>
+    </section>
+
+    <section class="section container" id="glosowania">
+      <div class="section-heading"><div><p class="eyebrow orange">NAJNOWSZE Z SALI PLENARNEJ</p><h2>Ostatnie głosowania</h2></div><a class="text-link" href="#ustawy">Wszystkie głosowania <span>→</span></a></div>
+      <div class="filter-row" role="group" aria-label="Filtruj głosowania"><button class="chip active" data-filter="all">Wszystkie</button><button class="chip" data-filter="passed">Przyjęte</button><button class="chip" data-filter="rejected">Odrzucone</button><button class="chip" data-filter="today">Dzisiaj</button><span class="updated" id="updated-label">● odświeżono przed chwilą</span></div>
+      <div class="votes-list" id="votes-list"></div>
+    </section>
+
+    <section class="section soft-section" id="ustawy">
+      <div class="container"><div class="section-heading"><div><p class="eyebrow orange">ŚLEDŹ DROGĘ USTAWY</p><h2>Ustawy pod lupą</h2></div><a class="text-link" href="archiwum.html">Przeglądaj archiwum <span>→</span></a></div>
+        <div class="law-grid">
+          <article class="law-card featured"><span class="status status-progress">W komisji</span><p class="law-number">DRUK NR 1254</p><h3>Ustawa o dostępności mieszkań</h3><p>Projekt wprowadza nowe instrumenty wsparcia dla osób kupujących pierwsze mieszkanie.</p><div class="progress"><span style="width:56%"></span></div><div class="law-meta"><span>Etap 3 z 5</span><span>ostatnia zmiana: 28 lip</span></div><button class="law-detail" data-law="mieszkania">Śledź ustawę <span>→</span></button></article>
+          <article class="law-card"><span class="status status-vote">Głosowanie</span><p class="law-number">DRUK NR 1198</p><h3>Ustawa o Krajowym Systemie Cyberbezpieczeństwa</h3><p>Projekt wdraża europejskie przepisy dotyczące ochrony kluczowych usług.</p><div class="law-footer"><span>III czytanie</span><button class="law-detail" data-law="cyber">Szczegóły →</button></div></article>
+          <article class="law-card"><span class="status status-done">Uchwalona</span><p class="law-number">DRUK NR 1086</p><h3>Ustawa o ochronie ludności i obronie cywilnej</h3><p>Przepisy porządkują system reagowania na sytuacje kryzysowe.</p><div class="law-footer"><span>Przekazana do Senatu</span><button class="law-detail" data-law="ludnosc">Szczegóły →</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="partie">
+      <div class="section-heading"><div><p class="eyebrow orange">AKTUALNY SKŁAD SEJMU</p><h2>Kluby i koła</h2></div></div>
+      <div class="party-layout"><div class="party-bars" id="party-bars"></div><aside class="explainer"><span class="mini-icon">i</span><h3>Co pokazuje wykres?</h3><p>Wykres przedstawia aktualną liczbę członków klubów i kół poselskich według oficjalnych danych Sejmu.</p><a href="kluby.html">Zobacz kluby i koła →</a></aside></div>
+    </section>
+
+    <section class="cta-section" id="poslowie"><div class="container cta-inner"><div><p class="eyebrow">TWOJA REPREZENTACJA</p><h2>Sprawdź, kto<br>reprezentuje <em>Ciebie.</em></h2></div><form id="district-form"><label for="district">Wpisz miejscowość lub okręg</label><div><input id="district" placeholder="np. Warszawa, 19"><button type="submit">Znajdź posłów →</button></div></form></div></section>
+  </main>
+
+  <footer><div class="container footer-inner"><a class="brand" href="#start"><span class="brand-mark">321 wiejska</span></a><p>Publiczne dane. Prosto podane.</p><div><a href="zrodla.html">Źródła danych</a></div></div></footer>
+  <dialog class="agenda-modal" id="agenda-modal" aria-labelledby="agenda-title"><div class="modal-top"><div><p class="eyebrow orange">SEJM RP</p><h2 id="agenda-title">Porządek obrad</h2></div><button class="agenda-close modal-close" aria-label="Zamknij">×</button></div><div class="agenda-content" id="agenda-content"><p>Ładuję porządek obrad…</p></div></dialog>
+  <dialog class="archive-modal" id="archive-modal" aria-labelledby="archive-title"><div class="modal-top"><div><p class="eyebrow orange">ARCHIWUM SEJMU</p><h2 id="archive-title">Znajdź dawne głosowanie</h2></div><button class="archive-close modal-close" aria-label="Zamknij">×</button></div><div class="archive-controls"><label>Data posiedzenia<select id="archive-date"></select></label><label>Szukaj tematu<input id="archive-search" type="search" placeholder="np. mieszkania, zdrowie, druk…"></label></div><div class="archive-list" id="archive-list"><p>Wybierz datę, aby zobaczyć głosowania.</p></div></dialog>
+  <dialog class="law-modal" id="law-modal" aria-labelledby="law-modal-title"><div class="modal-top"><div><p class="eyebrow orange" id="law-modal-print"></p><h2 id="law-modal-title"></h2></div><button class="law-modal-close modal-close" aria-label="Zamknij">×</button></div><div class="law-modal-content"><span class="status" id="law-modal-status"></span><p id="law-modal-description"></p><div class="law-timeline"><div><i></i><strong>Wpłynięcie projektu</strong><span id="law-modal-date"></span></div><div><i></i><strong id="law-modal-stage"></strong><span>Aktualny etap prac legislacyjnych</span></div><div><i></i><strong>Następny krok</strong><span id="law-modal-next"></span></div></div></div></dialog>
+  <dialog class="vote-modal" id="vote-modal" aria-labelledby="modal-title"><div class="modal-top"><div><p class="eyebrow orange">GŁOSOWANIE IMIENNE</p><h2 id="modal-title">Szczegóły głosowania</h2></div><button class="modal-close" aria-label="Zamknij">×</button></div><p class="modal-description" id="modal-description"></p><a class="vote-source" id="vote-source" href="#" target="_blank" rel="noopener" hidden>Pełny opis i przebieg głosowania na sejm.gov.pl →</a><div class="modal-summary" id="modal-summary"></div><div class="person-filters" id="person-filters"><button class="person-filter active" data-person-filter="all">Wszyscy</button><button class="person-filter" data-person-filter="Za">Za</button><button class="person-filter" data-person-filter="Przeciw">Przeciw</button><button class="person-filter" data-person-filter="Wstrzymał się">Wstrzymał się</button></div><div class="people-list" id="people-list"></div><p class="source-note">Dane imienne pochodzą z protokołu głosowania — w wersji produkcyjnej będą pobierane i archiwizowane automatycznie.</p></dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="js/sejm.js"></script>
+</body>
+</html>

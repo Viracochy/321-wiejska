@@ -1,0 +1,16 @@
+[package]
+name = "wiejska_desktop"
+version = "1.0.0"
+description = "321 Wiejska — głosowania bez tajemnic"
+authors = ["321 Wiejska"]
+edition = "2021"
+
+[lib]
+name = "wiejska_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
